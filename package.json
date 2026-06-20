@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:backend": "uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.7",
+    "typescript": "^5.9.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {}
+}

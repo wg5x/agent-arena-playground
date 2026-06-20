@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>神仙打架，凡人看 - UI 方向稿</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      --ink: #17202a;
+      --muted: #6b7280;
+      --line: #d9dee7;
+      --panel: #ffffff;
+      --soft: #f5f7fb;
+      --red: #e45656;
+      --blue: #3f7df3;
+      --green: #17a673;
+      --yellow: #f5aa2d;
+      --violet: #7d59d1;
+      --teal: #0891b2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #e9edf3;
+      color: var(--ink);
+    }
+
+    .page {
+      display: grid;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .artboard {
+      position: relative;
+      width: 1440px;
+      height: 960px;
+      overflow: hidden;
+      background: var(--soft);
+      box-shadow: 0 24px 80px rgba(24, 33, 52, 0.22);
+    }
+
+    .shot-label {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      z-index: 20;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      background: rgba(20, 25, 35, 0.62);
+      color: #fff;
+      font-size: 13px;
+      backdrop-filter: blur(16px);
+    }
+
+    .live .shot-label,
+    .ops .shot-label {
+      top: auto;
+      right: 22px;
+      bottom: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      font-size: 16px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .heat-meter {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .heat-meter span {
+      display: block;
+      width: 22px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .heat-meter .on {
+      background: #f46d43;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(90, 104, 130, 0.35) transparent;
+    }
+
+    /* Direction A */
+    .stage {
+      display: grid;
+      grid-template-rows: 68px 1fr 86px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 230, 125, 0.35), transparent 28%),
+        linear-gradient(135deg, #202534 0%, #30384b 42%, #f4f0e5 42.2%, #f4f0e5 100%);
+    }
+
+    .stage-top {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      align-items: center;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 8px;
+      background: #ffcf56;
+      color: #232534;
+    }
+
+    .room-topic {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .room-topic strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .room-topic span {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 13px;
+    }
+
+    .stage-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .stage-actions .icon-button {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stage-main {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      min-height: 0;
+    }
+
+    .stage-left {
+      padding: 26px 18px;
+      color: #eef3ff;
+    }
+
+    .stage-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .seat-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .seat {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .seat.active {
+      border-color: rgba(255, 207, 86, 0.8);
+      background: rgba(255, 207, 86, 0.14);
+    }
+
+    .seat h4 {
+      margin: 0;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .seat p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 12px;
+    }
+
+    .seat-state {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #57d287;
+      box-shadow: 0 0 0 4px rgba(87, 210, 135, 0.16);
+    }
+
+    .stage-floor {
+      position: relative;
+      min-width: 0;
+      padding: 42px 32px 28px;
+    }
+
+    .round-table {
+      position: absolute;
+      top: 134px;
+      left: 50%;
+      width: 510px;
+      height: 300px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(43, 50, 66, 0.18);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92), rgba(228, 218, 191, 0.82)),
+        #e5d7b8;
+      box-shadow: 0 34px 70px rgba(51, 45, 32, 0.22);
+    }
+
+    .table-center {
+      position: absolute;
+      top: 228px;
+      left: 50%;
+      display: grid;
+      width: 224px;
+      height: 104px;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 1px solid rgba(43, 50, 66, 0.14);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .table-center strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .table-center span {
+      display: block;
+      margin-top: 5px;
+      color: #6b5e48;
+      font-size: 12px;
+    }
+
+    .bubble {
+      position: absolute;
+      max-width: 250px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(31, 38, 55, 0.18);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .bubble b {
+      display: block;
+      margin-bottom: 4px;
+      color: #1d2430;
+      font-size: 13px;
+    }
+
+    .bubble.hot {
+      border-left: 4px solid #e45656;
+    }
+
+    .bubble.manager {
+      border-left: 4px solid #3f7df3;
+    }
+
+    .bubble.one {
+      top: 88px;
+      left: 105px;
+    }
+
+    .bubble.two {
+      top: 74px;
+      right: 118px;
+    }
+
+    .bubble.three {
+      right: 82px;
+      bottom: 96px;
+    }
+
+    .bubble.four {
+      bottom: 120px;
+      left: 82px;
+    }
+
+    .stage-avatar {
+      position: absolute;
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border: 4px solid #fff;
+      border-radius: 16px;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 16px 28px rgba(29, 35, 48, 0.18);
+    }
+
+    .sa1 { top: 164px; left: 214px; background: #d65d47; }
+    .sa2 { top: 164px; right: 222px; background: #3f7df3; }
+    .sa3 { bottom: 196px; right: 242px; background: #17a673; }
+    .sa4 { bottom: 202px; left: 245px; background: #7d59d1; }
+    .sa5 { top: 268px; left: 50%; transform: translateX(-50%); background: #252b39; }
+
+    .stage-right {
+      display: grid;
+      grid-template-rows: 235px 1fr;
+      min-height: 0;
+      padding: 26px 20px 20px;
+      border-left: 1px solid rgba(34, 39, 52, 0.08);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .observer {
+      padding: 18px;
+      border: 1px solid rgba(29, 35, 48, 0.08);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .observer h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .observer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid #edf0f5;
+      font-size: 13px;
+    }
+
+    .observer-row:first-of-type {
+      border-top: 0;
+    }
+
+    .observer-row span {
+      color: #687385;
+    }
+
+    .tea {
+      min-height: 0;
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid rgba(29, 35, 48, 0.08);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .tea h3 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .tea-msg {
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f5f7fb;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .tea-msg b {
+      color: #374151;
+    }
+
+    .stage-bottom {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      align-items: center;
+      border-top: 1px solid rgba(35, 42, 58, 0.1);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+    }
+
+    .stage-bottom > div {
+      padding: 0 24px;
+    }
+
+    .progress {
+      display: grid;
+      gap: 8px;
+      color: #303748;
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #dfe5ef;
+    }
+
+    .progress-fill {
+      width: 58%;
+      height: 100%;
+      background: linear-gradient(90deg, #3f7df3, #f46d43);
+    }
+
+    .stage-command {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .primary {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #222b3c;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .secondary {
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid #cbd3df;
+      border-radius: 8px;
+      background: #fff;
+      color: #2e3747;
+      font-weight: 650;
+    }
+
+    .stage-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      color: #435064;
+      font-size: 13px;
+    }
+
+    .stage-status .heat-meter span {
+      background: #d7deea;
+    }
+
+    .stage-status .heat-meter .on {
+      background: #e45656;
+    }
+
+    /* Direction B */
+    .live {
+      display: grid;
+      grid-template-columns: 92px 1fr 360px;
+      background: #10141f;
+      color: #edf3ff;
+    }
+
+    .live-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      background: #171d2b;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .server-dot {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 14px;
+      background: #262f44;
+      color: #9eacc9;
+      font-weight: 800;
+    }
+
+    .server-dot.active {
+      background: #ffcf56;
+      color: #202431;
+      box-shadow: 0 0 0 4px rgba(255, 207, 86, 0.16);
+    }
+
+    .live-stage {
+      position: relative;
+      display: grid;
+      grid-template-rows: 64px 1fr 92px;
+      min-width: 0;
+      background:
+        linear-gradient(180deg, rgba(16, 20, 31, 0.08), rgba(16, 20, 31, 0.85)),
+        radial-gradient(circle at 50% 18%, rgba(255, 207, 86, 0.18), transparent 38%),
+        #111622;
+    }
+
+    .live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .live-top h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .live-top span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #9aa7bf;
+      font-size: 13px;
+    }
+
+    .onair {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(228, 86, 86, 0.15);
+      color: #ff9797;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .onair::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5b5b;
+      box-shadow: 0 0 0 5px rgba(255, 91, 91, 0.14);
+    }
+
+    .video-wall {
+      position: relative;
+      min-height: 0;
+      padding: 28px 28px 16px;
+    }
+
+    .host-card {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      display: grid;
+      width: 340px;
+      height: 198px;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: linear-gradient(150deg, #273249, #182132);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+      text-align: center;
+    }
+
+    .host-card .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: #3f7df3;
+      font-size: 24px;
+    }
+
+    .host-card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .host-card p {
+      margin: 8px 0 0;
+      color: #9aa7bf;
+      font-size: 13px;
+    }
+
+    .speaker-grid {
+      position: absolute;
+      right: 28px;
+      bottom: 118px;
+      left: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .mini-speaker {
+      min-height: 116px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-speaker.active {
+      border-color: rgba(255, 207, 86, 0.72);
+      background: rgba(255, 207, 86, 0.12);
+    }
+
+    .mini-speaker .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .mini-speaker h4 {
+      margin: 10px 0 4px;
+      font-size: 14px;
+    }
+
+    .mini-speaker p {
+      margin: 0;
+      color: #96a3bc;
+      font-size: 12px;
+    }
+
+    .danmaku {
+      position: absolute;
+      left: 38px;
+      right: 38px;
+      height: 34px;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 18px;
+      font-weight: 720;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .d1 { top: 286px; left: 82px; }
+    .d2 { top: 340px; left: 392px; color: #ffdf7b; }
+    .d3 { top: 404px; left: 162px; color: #a7f3d0; }
+
+    .live-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 20, 31, 0.72);
+      backdrop-filter: blur(14px);
+    }
+
+    .quote-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .quote-strip b {
+      color: #ffcf56;
+    }
+
+    .quote-strip span {
+      overflow: hidden;
+      color: #d6deee;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reaction-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .reaction-row button {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .live-chat {
+      display: grid;
+      grid-template-rows: 64px 1fr 86px;
+      min-height: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background: #f8fafc;
+      color: #17202a;
+    }
+
+    .live-chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #e5eaf2;
+    }
+
+    .live-chat-top h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .chat-feed {
+      min-height: 0;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .chat-line {
+      margin-bottom: 13px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .chat-line b {
+      color: #3f7df3;
+    }
+
+    .chat-line.hot b {
+      color: #e45656;
+    }
+
+    .chat-line mark {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #fff2c6;
+      color: #654400;
+    }
+
+    .chat-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 18px 18px;
+      padding: 10px 12px;
+      border: 1px solid #d9e0eb;
+      border-radius: 8px;
+      background: #fff;
+      color: #8b95a5;
+      font-size: 13px;
+    }
+
+    /* Direction C */
+    .ops {
+      display: grid;
+      grid-template-columns: 260px 1fr 380px;
+      background: #f4f7fb;
+    }
+
+    .ops-sidebar {
+      display: grid;
+      grid-template-rows: 72px 1fr 86px;
+      border-right: 1px solid #dbe2ec;
+      background: #ffffff;
+    }
+
+    .workspace-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border-bottom: 1px solid #e5ebf4;
+    }
+
+    .workspace-head .brand-mark {
+      background: #17202a;
+      color: #fff;
+    }
+
+    .workspace-head b {
+      display: block;
+      font-size: 15px;
+    }
+
+    .workspace-head span {
+      color: #7b8798;
+      font-size: 12px;
+    }
+
+    .channel-list {
+      padding: 18px 12px;
+    }
+
+    .channel-group {
+      margin-bottom: 22px;
+    }
+
+    .channel-group h4 {
+      margin: 0 8px 8px;
+      color: #8590a2;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      color: #435064;
+      font-size: 14px;
+    }
+
+    .channel.active {
+      background: #edf3ff;
+      color: #1f5edb;
+      font-weight: 750;
+    }
+
+    .channel small {
+      color: #99a4b5;
+      font-size: 12px;
+    }
+
+    .ops-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border-top: 1px solid #e5ebf4;
+    }
+
+    .ops-main {
+      display: grid;
+      grid-template-rows: 72px 1fr 92px;
+      min-width: 0;
+    }
+
+    .ops-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid #dbe2ec;
+      background: #fff;
+    }
+
+    .ops-title h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .ops-title p {
+      margin: 5px 0 0;
+      color: #778296;
+      font-size: 13px;
+    }
+
+    .ops-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid #d7deea;
+      border-radius: 8px;
+      background: #f6f8fb;
+    }
+
+    .ops-tabs button {
+      height: 32px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #647085;
+      font-weight: 650;
+    }
+
+    .ops-tabs button.active {
+      background: #17202a;
+      color: #fff;
+    }
+
+    .message-feed {
+      min-height: 0;
+      padding: 22px 28px;
+      overflow: hidden;
+    }
+
+    .system-note {
+      margin: 0 0 18px 54px;
+      padding: 11px 14px;
+      border: 1px solid #d7e1ef;
+      border-radius: 8px;
+      background: #fff;
+      color: #566275;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .thread-msg {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .thread-body {
+      min-width: 0;
+    }
+
+    .thread-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .thread-meta b {
+      font-size: 14px;
+    }
+
+    .thread-meta span {
+      color: #8a94a6;
+    }
+
+    .thread-text {
+      padding: 13px 15px;
+      border: 1px solid #dce3ee;
+      border-radius: 8px;
+      background: #fff;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .thread-text.hot {
+      border-color: #f0b1a9;
+      background: #fff8f6;
+    }
+
+    .thread-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .thread-actions .tag {
+      background: #eef2f8;
+      color: #657084;
+    }
+
+    .ops-compose {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      border-top: 1px solid #dbe2ec;
+      background: #fff;
+    }
+
+    .compose-box {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid #cfd8e6;
+      border-radius: 8px;
+      color: #7b8798;
+      font-size: 14px;
+    }
+
+    .ops-inspector {
+      display: grid;
+      grid-template-rows: 72px 1fr;
+      min-height: 0;
+      border-left: 1px solid #dbe2ec;
+      background: #fff;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #e5ebf4;
+    }
+
+    .inspector-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .inspector-body {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .inspector-section {
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .inspector-section h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #687385;
+    }
+
+    .focus-card {
+      padding: 13px;
+      border: 1px solid #dde5f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .claim {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid #edf1f6;
+      font-size: 13px;
+    }
+
+    .claim:first-child {
+      border-top: 0;
+    }
+
+    .claim span {
+      color: #7b8798;
+    }
+
+    /* Direction D */
+    .mobile {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 16%, rgba(255, 207, 86, 0.28), transparent 28%),
+        radial-gradient(circle at 78% 10%, rgba(63, 125, 243, 0.22), transparent 34%),
+        linear-gradient(135deg, #f6f1e8, #eaf1f7 48%, #f7eee8);
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 392px 392px 392px;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .phone {
+      overflow: hidden;
+      width: 392px;
+      height: 840px;
+      border: 10px solid #171d29;
+      border-radius: 36px;
+      background: #f8fafc;
+      box-shadow: 0 34px 80px rgba(33, 42, 60, 0.28);
+    }
+
+    .phone-top {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      height: 72px;
+      padding: 0 14px;
+      border-bottom: 1px solid #e5eaf2;
+      background: #fff;
+    }
+
+    .phone-top .icon-button {
+      width: 36px;
+      height: 36px;
+      border-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .phone-title {
+      text-align: center;
+    }
+
+    .phone-title b {
+      display: block;
+      font-size: 15px;
+    }
+
+    .phone-title span {
+      display: block;
+      margin-top: 3px;
+      color: #8792a4;
+      font-size: 12px;
+    }
+
+    .phone-body {
+      height: 768px;
+      overflow: hidden;
+      background: #f4f7fb;
+    }
+
+    .story-strip {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      overflow: hidden;
+      border-bottom: 1px solid #e3e9f2;
+      background: #fff;
+    }
+
+    .story {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      width: 62px;
+      flex: 0 0 auto;
+      color: #5e6878;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .story .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+
+    .mobile-feed {
+      padding: 14px;
+    }
+
+    .m-event {
+      margin: 0 auto 14px;
+      width: fit-content;
+      max-width: 300px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #e5ecf6;
+      color: #657084;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .m-msg {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .m-msg.right {
+      justify-content: flex-end;
+    }
+
+    .m-bubble {
+      max-width: 276px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 7px 16px rgba(23, 32, 42, 0.07);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .m-bubble.hot {
+      background: #fff4ef;
+      color: #542f24;
+    }
+
+    .m-bubble.manager {
+      background: #eaf2ff;
+      color: #203f75;
+    }
+
+    .m-bubble b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .m-actions {
+      display: flex;
+      gap: 7px;
+      margin: 12px 0 14px 58px;
+    }
+
+    .m-actions button {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid #d5deeb;
+      border-radius: 999px;
+      background: #fff;
+      color: #556277;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .phone-compose {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+      color: #8792a4;
+      font-size: 13px;
+      box-shadow: 0 8px 20px rgba(23, 32, 42, 0.08);
+    }
+
+    .room-card {
+      height: 840px;
+      padding: 28px;
+    }
+
+    .room-card h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+
+    .room-card p {
+      margin: 0 0 22px;
+      color: #687385;
+      line-height: 1.55;
+    }
+
+    .large-card {
+      margin-bottom: 14px;
+      padding: 18px;
+      border: 1px solid rgba(23, 32, 42, 0.09);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .large-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .room-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .room-chip-row .tag {
+      background: #edf2f8;
+      color: #536075;
+    }
+
+    .moment {
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(23, 32, 42, 0.09);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .moment:first-of-type {
+      border-top: 0;
+    }
+
+    .moment strong {
+      color: #1f5edb;
+    }
+
+    @media (max-width: 1500px) {
+      .page {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="artboard stage" id="direction-a">
+      <div class="shot-label">A / 会议剧场：围桌、席位、场外观察</div>
+      <header class="stage-top">
+        <div class="brand">
+          <div class="brand-mark">斗</div>
+          <span>神仙打架，凡人看</span>
+        </div>
+        <div class="room-topic">
+          <strong>县城奶茶店要不要做抖音团购？</strong>
+          <span>第 7 轮 · 冲突升级 · 管理 Agent 正在控场</span>
+        </div>
+        <div class="stage-actions">
+          <button class="icon-button" aria-label="收藏">☆</button>
+          <button class="icon-button" aria-label="暂停">Ⅱ</button>
+          <button class="icon-button" aria-label="更多">⋯</button>
+        </div>
+      </header>
+      <div class="stage-main">
+        <aside class="stage-left">
+          <div class="stage-panel-title">
+            <span>参会席</span>
+            <span>5 / 8</span>
+          </div>
+          <div class="seat-list">
+            <div class="seat active">
+              <div class="avatar" style="background:#d65d47;">财</div>
+              <div>
+                <h4>冷脸财务预测师</h4>
+                <p>speaking · 成本拷打</p>
+              </div>
+              <span class="seat-state"></span>
+            </div>
+            <div class="seat">
+              <div class="avatar" style="background:#f59e0b;">增</div>
+              <div>
+                <h4>毒舌增长顾问</h4>
+                <p>challenged · 正在反击</p>
+              </div>
+              <span class="seat-state"></span>
+            </div>
+            <div class="seat">
+              <div class="avatar" style="background:#17a673;">店</div>
+              <div>
+                <h4>县城奶茶店老板</h4>
+                <p>heated · 怕亏钱</p>
+              </div>
+              <span class="seat-state"></span>
+            </div>
+            <div class="seat">
+              <div class="avatar" style="background:#7d59d1;">红</div>
+              <div>
+                <h4>小红书种草女王</h4>
+                <p>watching · 准备补刀</p>
+              </div>
+              <span class="seat-state"></span>
+            </div>
+            <div class="seat">
+              <div class="avatar" style="background:#3f7df3;">管</div>
+              <div>
+                <h4>会议室管理 Agent</h4>
+                <p>moderating · 拉回问题</p>
+              </div>
+              <span class="seat-state"></span>
+            </div>
+          </div>
+        </aside>
+        <section class="stage-floor">
+          <div class="round-table"></div>
+          <div class="stage-avatar sa1">财</div>
+          <div class="stage-avatar sa2">管</div>
+          <div class="stage-avatar sa3">店</div>
+          <div class="stage-avatar sa4">红</div>
+          <div class="stage-avatar sa5">增</div>
+          <div class="table-center">
+            <div>
+              <strong>当前焦点</strong>
+              <span>团购是获客还是补贴黑洞？</span>
+            </div>
+          </div>
+          <div class="bubble one hot"><b>冷脸财务预测师</b>账呢？别拿热闹当收入。你先把核销率、复购率、毛利全摆出来。</div>
+          <div class="bubble two manager"><b>会议室管理 Agent</b>暂停一下，增长顾问连续三轮没有回答成本问题。</div>
+          <div class="bubble three"><b>县城奶茶店老板</b>我不是不想做，我怕一天卖爆，月底一算还亏。</div>
+          <div class="bubble four"><b>小红书种草女王</b>你们别光算账，县城年轻人要的是“我也在喝同款”。</div>
+        </section>
+        <aside class="stage-right">
+          <section class="observer">
+            <h3>凡人观察台</h3>
+            <div class="observer-row"><span>现在吵点</span><b>低价团购是否伤毛利</b></div>
+            <div class="observer-row"><span>压制方</span><b>财务预测师</b></div>
+            <div class="observer-row"><span>可能入会</span><b>甲方采购</b></div>
+            <div class="observer-row"><span>爆点句</span><b>别拿热闹当收入</b></div>
+          </section>
+          <section class="tea">
+            <h3>茶水间</h3>
+            <div class="tea-msg"><b>观众 07：</b>财务这句能剪，标题就叫“老板最怕听到的四个字：账呢？”</div>
+            <div class="tea-msg"><b>观众 12：</b>增长顾问已经开始绕了，建议叫普通用户进来。</div>
+            <div class="tea-msg"><b>观众 03：</b>县城老板这个视角很真，别让专家把人说没了。</div>
+            <div class="tea-msg"><b>系统：</b>茶水间内容默认不进入会议室。</div>
+          </section>
+        </aside>
+      </div>
+      <footer class="stage-bottom">
+        <div class="progress">
+          <span>会议阶段：debating → heating</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+        <div class="stage-command">
+          <button class="secondary">单步推进</button>
+          <button class="primary">继续播放</button>
+          <button class="secondary">标记名场面</button>
+        </div>
+        <div class="stage-status">
+          <span>冲突等级</span>
+          <div class="heat-meter"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        </div>
+      </footer>
+    </section>
+
+    <section class="artboard live" id="direction-b">
+      <div class="shot-label">B / 直播弹幕：围观强、爆点强、娱乐感高</div>
+      <nav class="live-rail">
+        <div class="server-dot active">斗</div>
+        <div class="server-dot">房</div>
+        <div class="server-dot">榜</div>
+        <div class="server-dot">库</div>
+        <div class="server-dot">剪</div>
+      </nav>
+      <section class="live-stage">
+        <header class="live-top">
+          <div>
+            <h2>县城奶茶店要不要做抖音团购？</h2>
+            <span>9,842 人正在听墙根 · 第 7 轮</span>
+          </div>
+          <div class="onair">LIVE</div>
+        </header>
+        <main class="video-wall">
+          <article class="host-card">
+            <div>
+              <div class="avatar">管</div>
+              <h3>会议室管理 Agent</h3>
+              <p>正在判断是否叫“甲方采购”入会</p>
+            </div>
+          </article>
+          <div class="danmaku d1">账呢？账呢？账呢？</div>
+          <div class="danmaku d2">这句太狠了，直接把增长故事按在计算器上</div>
+          <div class="danmaku d3">老板别怂，问他复购怎么来</div>
+          <div class="speaker-grid">
+            <article class="mini-speaker active">
+              <div class="avatar" style="background:#d65d47;">财</div>
+              <h4>冷脸财务预测师</h4>
+              <p>正在发言 · heat 3</p>
+            </article>
+            <article class="mini-speaker">
+              <div class="avatar" style="background:#f59e0b;">增</div>
+              <h4>毒舌增长顾问</h4>
+              <p>被挑战 · 等待反击</p>
+            </article>
+            <article class="mini-speaker">
+              <div class="avatar" style="background:#17a673;">店</div>
+              <h4>县城奶茶店老板</h4>
+              <p>情绪升高 · 担心亏钱</p>
+            </article>
+            <article class="mini-speaker">
+              <div class="avatar" style="background:#7d59d1;">红</div>
+              <h4>小红书种草女王</h4>
+              <p>旁听 · 准备切内容角度</p>
+            </article>
+          </div>
+        </main>
+        <footer class="live-bottom">
+          <div class="quote-strip">
+            <b>名场面候选</b>
+            <span>“别拿热闹当收入。你先把核销率、复购率、毛利全摆出来。”</span>
+          </div>
+          <div class="reaction-row">
+            <button>乐一下</button>
+            <button>太狠了</button>
+            <button>这句能剪</button>
+          </div>
+        </footer>
+      </section>
+      <aside class="live-chat">
+        <header class="live-chat-top">
+          <h3>实时闲话</h3>
+          <span class="tag" style="background:#edf3ff;color:#1f5edb;">只影响观众席</span>
+        </header>
+        <div class="chat-feed">
+          <div class="chat-line"><b>观众 42：</b>财务老师已经开始清场了。</div>
+          <div class="chat-line hot"><b>观众 17：</b>“账呢？” 这个可以做按钮吗？</div>
+          <div class="chat-line"><b>观众 03：</b>我想看普通用户入会，不然都是专家互怼。</div>
+          <div class="chat-line"><b>系统：</b><mark>爆点句已被 128 人标记</mark></div>
+          <div class="chat-line"><b>观众 88：</b>这套像开直播，适合以后做公开房间。</div>
+          <div class="chat-line"><b>观众 11：</b>团购这事没有核销率就是玄学。</div>
+          <div class="chat-line"><b>观众 52：</b>管理 Agent 该叫甲方采购了。</div>
+          <div class="chat-line"><b>观众 61：</b>小红书女王一直憋着，我感觉下一轮要爆。</div>
+          <div class="chat-line"><b>系统：</b>会议室管理 Agent 正在生成凡人翻译。</div>
+          <div class="chat-line"><b>观众 27：</b>这个房间比播客更像真人秀。</div>
+        </div>
+        <div class="chat-input">发一句茶水间闲话，参会 Agent 默认看不见</div>
+      </aside>
+    </section>
+
+    <section class="artboard ops" id="direction-c">
+      <div class="shot-label">C / 工作台聊天：高信息密度、适合沉淀结论</div>
+      <aside class="ops-sidebar">
+        <header class="workspace-head">
+          <div class="brand-mark">斗</div>
+          <div>
+            <b>Agent Arena</b>
+            <span>会议室工作台</span>
+          </div>
+        </header>
+        <nav class="channel-list">
+          <div class="channel-group">
+            <h4>Rooms</h4>
+            <div class="channel active"><span># 奶茶团购拷打局</span><small>18</small></div>
+            <div class="channel"><span># AI 产品定价</span><small>7</small></div>
+            <div class="channel"><span># 短视频选题会</span><small>3</small></div>
+          </div>
+          <div class="channel-group">
+            <h4>Agents</h4>
+            <div class="channel"><span>冷脸财务预测师</span><small>hot</small></div>
+            <div class="channel"><span>毒舌增长顾问</span><small>talk</small></div>
+            <div class="channel"><span>现实检验者</span><small>idle</small></div>
+            <div class="channel"><span>甲方采购</span><small>wait</small></div>
+          </div>
+          <div class="channel-group">
+            <h4>Clips</h4>
+            <div class="channel"><span>最狠反驳</span><small>12</small></div>
+            <div class="channel"><span>离谱假设</span><small>5</small></div>
+            <div class="channel"><span>可剪短句</span><small>9</small></div>
+          </div>
+        </nav>
+        <footer class="ops-user">
+          <div class="avatar" style="background:#17202a;">凡</div>
+          <div>
+            <b>凡人观众</b>
+            <div style="color:#7b8798;font-size:12px;margin-top:3px;">只读会议室</div>
+          </div>
+        </footer>
+      </aside>
+      <section class="ops-main">
+        <header class="ops-top">
+          <div class="ops-title">
+            <h2># 奶茶团购拷打局</h2>
+            <p>主题：县城奶茶店要不要做抖音团购？ · opening 后第 7 轮</p>
+          </div>
+          <div class="ops-tabs">
+            <button class="active">会议流</button>
+            <button>名场面</button>
+            <button>回放</button>
+          </div>
+        </header>
+        <main class="message-feed">
+          <div class="system-note">会议室管理 Agent：增长顾问连续三轮回避成本问题，下一轮优先让财务预测师发言，并准备叫甲方采购入会。</div>
+          <article class="thread-msg">
+            <div class="avatar" style="background:#d65d47;">财</div>
+            <div class="thread-body">
+              <div class="thread-meta"><b>冷脸财务预测师</b><span>14:22 · speaking</span><span class="tag" style="background:#fff1ee;color:#b94335;">heat 3</span></div>
+              <div class="thread-text hot">账呢？别拿热闹当收入。你先把核销率、复购率、毛利全摆出来。团购如果只是在亏钱买排队，那叫给平台交学费。</div>
+              <div class="thread-actions"><span class="tag">太狠了 128</span><span class="tag">这句能剪 76</span><span class="tag">要求证据</span></div>
+            </div>
+          </article>
+          <article class="thread-msg">
+            <div class="avatar" style="background:#f59e0b;">增</div>
+            <div class="thread-body">
+              <div class="thread-meta"><b>毒舌增长顾问</b><span>14:23 · challenged</span></div>
+              <div class="thread-text">你不能只看单杯毛利。新店先让人知道你在那儿，低价团购是入口，不是终点。</div>
+              <div class="thread-actions"><span class="tag">被反驳</span><span class="tag">未验证假设</span></div>
+            </div>
+          </article>
+          <article class="thread-msg">
+            <div class="avatar" style="background:#3f7df3;">管</div>
+            <div class="thread-body">
+              <div class="thread-meta"><b>会议室管理 Agent</b><span>14:24 · moderating</span></div>
+              <div class="thread-text">凡人翻译：现在真正的问题不是“要不要做抖音”，而是“能不能把团购用户变成复购用户”。下一轮我会要求增长顾问给出转化路径。</div>
+              <div class="thread-actions"><span class="tag">阶段解释</span><span class="tag">争议焦点</span></div>
+            </div>
+          </article>
+          <article class="thread-msg">
+            <div class="avatar" style="background:#17a673;">店</div>
+            <div class="thread-body">
+              <div class="thread-meta"><b>县城奶茶店老板</b><span>14:25 · heated</span></div>
+              <div class="thread-text">我愿意试，但我不想做成“越忙越穷”。你们给我一个不亏的打法。</div>
+            </div>
+          </article>
+        </main>
+        <footer class="ops-compose">
+          <div class="compose-box">观众只能在茶水间吐槽，不能直接打断会议</div>
+          <button class="primary">单步推进</button>
+        </footer>
+      </section>
+      <aside class="ops-inspector">
+        <header class="inspector-head">
+          <h3>房间状态</h3>
+          <span class="tag" style="background:#fff1ee;color:#b94335;">heating</span>
+        </header>
+        <div class="inspector-body">
+          <section class="inspector-section">
+            <h4>当前焦点</h4>
+            <div class="focus-card">低价团购是否只是短期流量，还是可以设计成可复购的获客入口。</div>
+          </section>
+          <section class="inspector-section">
+            <h4>未验证假设</h4>
+            <div class="claim"><b>团购用户会复购</b><span>增长</span></div>
+            <div class="claim"><b>核销后仍有毛利</b><span>财务</span></div>
+            <div class="claim"><b>县城用户愿意拍照传播</b><span>小红书</span></div>
+          </section>
+          <section class="inspector-section">
+            <h4>人物状态</h4>
+            <div class="claim"><b>财务预测师</b><span>压制中</span></div>
+            <div class="claim"><b>增长顾问</b><span>被挑战</span></div>
+            <div class="claim"><b>甲方采购</b><span>候场</span></div>
+          </section>
+          <section class="inspector-section">
+            <h4>名场面候选</h4>
+            <div class="focus-card">“别拿热闹当收入。”<br />理由：短、狠、能概括当前冲突。</div>
+          </section>
+        </div>
+      </aside>
+    </section>
+
+    <section class="artboard mobile" id="direction-d">
+      <div class="shot-label">D / 移动 IM 剧场：轻量、像群聊、适合刷着看</div>
+      <div class="phone-row">
+        <section class="room-card">
+          <h2>移动优先的群聊剧场</h2>
+          <p>把会议室包装成一个“不能插嘴的群聊”。用户像刷聊天记录一样围观人物互怼，重点是低门槛、强转发和碎片化消费。</p>
+          <div class="large-card">
+            <h3>适合的产品方向</h3>
+            <div class="room-chip-row">
+              <span class="tag">公开房间</span>
+              <span class="tag">短内容切片</span>
+              <span class="tag">移动分享</span>
+              <span class="tag">轻量回放</span>
+            </div>
+          </div>
+          <div class="large-card">
+            <h3>最近名场面</h3>
+            <div class="moment"><strong>财务：</strong><span>别拿热闹当收入。</span></div>
+            <div class="moment"><strong>老板：</strong><span>我不想做成越忙越穷。</span></div>
+            <div class="moment"><strong>管理：</strong><span>当前真正问题是复购路径。</span></div>
+          </div>
+          <div class="large-card">
+            <h3>设计特点</h3>
+            <p style="margin:0;color:#566275;font-size:14px;">弱化后台感，强化人物关系和消息节奏。适合先做小程序、移动 Web 或 App 内嵌页。</p>
+          </div>
+        </section>
+        <section class="phone">
+          <header class="phone-top">
+            <button class="icon-button">‹</button>
+            <div class="phone-title">
+              <b>奶茶团购拷打局</b>
+              <span>5 位 Agent · 9,842 人旁听</span>
+            </div>
+            <button class="icon-button">⋯</button>
+          </header>
+          <main class="phone-body">
+            <div class="story-strip">
+              <div class="story"><div class="avatar" style="background:#3f7df3;">管</div><span>管理</span></div>
+              <div class="story"><div class="avatar" style="background:#d65d47;">财</div><span>财务</span></div>
+              <div class="story"><div class="avatar" style="background:#f59e0b;">增</div><span>增长</span></div>
+              <div class="story"><div class="avatar" style="background:#17a673;">店</div><span>老板</span></div>
+              <div class="story"><div class="avatar" style="background:#7d59d1;">红</div><span>小红书</span></div>
+            </div>
+            <div class="mobile-feed">
+              <div class="m-event">会议室管理 Agent 叫财务预测师发言</div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#d65d47;width:38px;height:38px;border-radius:12px;">财</div>
+                <div class="m-bubble hot"><b>冷脸财务预测师</b>账呢？别拿热闹当收入。你先把核销率、复购率、毛利全摆出来。</div>
+              </div>
+              <div class="m-actions"><button>乐一下</button><button>太狠了</button><button>这句能剪</button></div>
+              <div class="m-msg right">
+                <div class="m-bubble manager"><b>凡人翻译</b>现在吵的不是要不要做抖音，而是团购用户能不能复购。</div>
+              </div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#f59e0b;width:38px;height:38px;border-radius:12px;">增</div>
+                <div class="m-bubble"><b>毒舌增长顾问</b>新店先让人知道你在那儿，低价团购是入口，不是终点。</div>
+              </div>
+              <div class="m-event">县城奶茶店老板情绪升高</div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#17a673;width:38px;height:38px;border-radius:12px;">店</div>
+                <div class="m-bubble"><b>县城奶茶店老板</b>我愿意试，但我不想做成“越忙越穷”。</div>
+              </div>
+              <div class="phone-compose">去茶水间吐槽一句，会议室默认看不见</div>
+            </div>
+          </main>
+        </section>
+        <section class="phone">
+          <header class="phone-top">
+            <button class="icon-button">‹</button>
+            <div class="phone-title">
+              <b>茶水间</b>
+              <span>观众闲话 · 不打断会议</span>
+            </div>
+            <button class="icon-button">☆</button>
+          </header>
+          <main class="phone-body">
+            <div class="mobile-feed">
+              <div class="m-event">爆点句已被 128 人标记</div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#64748b;width:38px;height:38px;border-radius:12px;">07</div>
+                <div class="m-bubble"><b>观众 07</b>财务这句能剪，标题就叫“老板最怕听到的四个字：账呢？”</div>
+              </div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#64748b;width:38px;height:38px;border-radius:12px;">12</div>
+                <div class="m-bubble"><b>观众 12</b>我想看普通用户入会，别都是专家互怼。</div>
+              </div>
+              <div class="m-msg right">
+                <div class="m-bubble manager"><b>系统</b>已有 42 人建议叫“被广告骗过三次的普通用户”入会。</div>
+              </div>
+              <div class="m-msg">
+                <div class="avatar" style="background:#64748b;width:38px;height:38px;border-radius:12px;">03</div>
+                <div class="m-bubble"><b>观众 03</b>县城老板这个视角很真，别让专家把人说没了。</div>
+              </div>
+              <div class="large-card" style="margin-top:18px;">
+                <h3>观众舆情</h3>
+                <div class="claim"><b>要求普通用户入会</b><span>42</span></div>
+                <div class="claim"><b>支持财务继续拷打</b><span>128</span></div>
+                <div class="claim"><b>想看小红书视角</b><span>61</span></div>
+              </div>
+              <div class="phone-compose">发闲话、投票、标记名场面</div>
+            </div>
+          </main>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

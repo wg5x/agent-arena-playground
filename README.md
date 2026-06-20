@@ -18,9 +18,32 @@
 - TTS: 豆包 / 火山引擎语音合成 API
 - Agent source: 内置人物 + GitHub 导入 + 蒸馏生成
 
+## 本地运行 Demo
+
+先启动后端：
+
+```bash
+npm run dev:backend
+```
+
+再启动前端：
+
+```bash
+npm run dev
+```
+
+默认地址：
+
+- Frontend: http://127.0.0.1:5173
+- Backend: http://127.0.0.1:8000
+
 ## 文档
 
 - [PRD](docs/PRD.md)
 - [架构草案](docs/ARCHITECTURE.md)
 - [Agent 模型](docs/AGENT_MODEL.md)
 - [MVP 计划](docs/MVP_PLAN.md)
+- [趋势情报报告模式](docs/TREND_INTELLIGENCE.md)
+- [工具与开源项目架构](docs/TOOLING_ARCHITECTURE.md)
+- [UI 方向选择](docs/design/SELECTED_UI_DIRECTION.md)
+- [会议室 Demo 页面](docs/demo/meeting-room-demo.html)
